@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "draftline"
+version = "0.1.0"
+description = "Git-based collaborative writing for books and legal/policy drafts: Markdown in, HTML/EPUB/PDF out, redline diffs, a PWA reader and an MCP server."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Draftline contributors" }]
+keywords = ["writing", "markdown", "epub", "redline", "mcp", "pwa", "git"]
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["weasyprint>=60"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+draftline = "draftline.cli:main"
+draftline-mcp = "draftline.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+draftline = ["pwa/*", "pwa/icons/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

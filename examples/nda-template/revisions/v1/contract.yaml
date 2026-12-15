@@ -1,0 +1,17 @@
+# Earlier revision of the example NDA, used for the redline demo. Example text only.
+type: contract
+title: "Example Mutual NDA (sample text, not legal advice)"
+language: en
+numbering: true
+disclaimer: "EXAMPLE TEXT ONLY. This sample is not legal advice and has not been reviewed by a lawyer. Do not sign or rely on it. Have a qualified lawyer prepare or review any real agreement."
+variables:
+  party_a: "[Party A name]"
+  party_b: "[Party B name]"
+  effective_date: "[Effective Date]"
+  term_years: "2"
+  governing_law: "[Governing law / jurisdiction]"
+sections:
+  - clauses/01-definitions.md
+  - clauses/02-obligations.md
+  - clauses/03-exclusions.md
+  - clauses/04-term.md

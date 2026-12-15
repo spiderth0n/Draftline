@@ -1,0 +1,9 @@
+# Sample project: a two-chapter short story.
+type: book
+title: "The Lamp at Harrow Point"
+author: "A. Sample Author"
+language: en
+numbering: false
+sections:
+  - chapters/01-the-keeper.md
+  - chapters/02-the-letter.md

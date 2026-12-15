@@ -1,0 +1,18 @@
+# build output
+dist/
+build/
+demo-out/
+*.egg-info/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/

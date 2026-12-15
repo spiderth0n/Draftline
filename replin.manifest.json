@@ -1,0 +1,111 @@
+{
+  "name": "draftline",
+  "version": "0.1.0",
+  "description": "Read, edit, diff, build and measure a book or legal draft kept as Markdown in git.",
+  "transport": "stdio",
+  "command": "draftline-mcp",
+  "args": [
+    "--project",
+    "."
+  ],
+  "env": {},
+  "tools": [
+    {
+      "name": "list_sections",
+      "description": "List the chapters or clauses of the project in order, with title, number and word count.",
+      "parameters": []
+    },
+    {
+      "name": "get_section",
+      "description": "Read one chapter or clause as Markdown (optionally also rendered HTML).",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Section id from list_sections.",
+          "required": true
+        },
+        {
+          "name": "html",
+          "type": "boolean",
+          "description": "Also return rendered HTML.",
+          "required": false,
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "update_section",
+      "description": "Replace the Markdown of a chapter or clause. The change is written to the working tree; commit it with git.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Section id from list_sections.",
+          "required": true
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "description": "The full new Markdown for the section.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "diff_versions",
+      "description": "Redline between two versions (git tags/refs or WORKTREE). Returns a summary and a plain-text redline marked [-deleted-] {+inserted+}.",
+      "parameters": [
+        {
+          "name": "from",
+          "type": "string",
+          "description": "Older ref or tag. Default: latest tag, else HEAD.",
+          "required": false
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "description": "Newer ref or tag. Default: WORKTREE.",
+          "required": false,
+          "default": "WORKTREE"
+        },
+        {
+          "name": "write_html",
+          "type": "boolean",
+          "description": "Also write an HTML redline into the project's dist/ folder.",
+          "required": false,
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "build",
+      "description": "Build the project to HTML, EPUB and PDF (PDF is skipped if no engine is installed). Output stays inside the project directory.",
+      "parameters": [
+        {
+          "name": "formats",
+          "type": "array",
+          "description": "Formats to build. Default: all.",
+          "required": false
+        },
+        {
+          "name": "out",
+          "type": "string",
+          "description": "Output directory inside the project.",
+          "required": false,
+          "default": "dist"
+        }
+      ]
+    },
+    {
+      "name": "stats",
+      "description": "Word counts per section, total words, characters and estimated reading time.",
+      "parameters": []
+    }
+  ],
+  "permissions": [
+    "filesystem"
+  ],
+  "models": [],
+  "size_mb": 1
+}

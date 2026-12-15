@@ -1,0 +1,18 @@
+# EXAMPLE TEXT ONLY: a sample NDA-style template. Not legal advice.
+type: contract
+title: "Example Mutual NDA (sample text, not legal advice)"
+language: en
+numbering: true
+disclaimer: "EXAMPLE TEXT ONLY. This sample is not legal advice and has not been reviewed by a lawyer. Do not sign or rely on it. Have a qualified lawyer prepare or review any real agreement."
+variables:
+  party_a: "[Party A name]"
+  party_b: "[Party B name]"
+  effective_date: "[Effective Date]"
+  term_years: "3"
+  governing_law: "[Governing law / jurisdiction]"
+sections:
+  - clauses/01-definitions.md
+  - clauses/02-obligations.md
+  - clauses/03-exclusions.md
+  - clauses/04-term.md
+  - clauses/05-general.md

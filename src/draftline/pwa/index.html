@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="description" content="Draftline: read, edit and review books and legal drafts.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+<title>Draftline</title>
+</head>
+<body>
+<header class="appbar">
+  <button id="menu" class="icon-btn" aria-label="Open contents" aria-expanded="false">&#9776;</button>
+  <h1 id="title">Draftline</h1>
+  <span id="status" class="status" role="status" aria-live="polite"></span>
+</header>
+<div class="layout">
+  <aside id="drawer" aria-label="Contents">
+    <nav id="toc"></nav>
+    <div class="downloads">
+      <a href="/download/book.epub" download>Download EPUB</a>
+      <a href="/download/book.html" download>Download HTML</a>
+    </div>
+  </aside>
+  <main id="main">
+    <div id="disclaimer" class="disclaimer" role="note" hidden></div>
+    <section id="view" aria-live="polite"></section>
+  </main>
+</div>
+<nav class="tabs" id="tabs" aria-label="Views">
+  <button data-view="read" class="tab">Read</button>
+  <button data-view="edit" class="tab">Edit</button>
+  <button data-view="review" class="tab">Review</button>
+  <button data-view="stats" class="tab">Stats</button>
+</nav>
+<div id="scrim" hidden></div>
+<noscript>Draftline needs JavaScript.</noscript>
+<script src="/app.js"><\/script>
+</body>
+</html>
